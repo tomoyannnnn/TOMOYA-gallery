@@ -17,7 +17,7 @@ dialog::backdrop{background:rgba(0,0,0,.88)}.zoom-view{position:relative;display
 <details><summary>GALLERY</summary><div class="dropdown"><a href="tomoya-painting-gallery.html">朋也の絵画展示室</a><a href="sketch-3d-motif-rotation-fixed.html">岳流の3Dスケッチ展示室</a><a href="painting-gallery.html">岳流の絵画展示室</a><a href="digital-gallery.html">岳流のデジタルアート</a></div></details>
 <a href="about.html">ABOUT</a><a href="shop.html">SHOP</a><a href="exhibition.html">EXHIBITION</a><a href="contact.html">CONTACT</a>
 </nav></header><main><section class="stage" id="gallery" aria-label="オンラインギャラリー"><img src="home-gallery-20261231.png" alt="岳流と朋也の5作品を展示したオンラインギャラリー"><button class="art-button" data-work="0" aria-label="全部、俺、西村 岳流を拡大" style="left:1.3346%;top:16.2373%;width:15.5599%;height:40.0814%"></button>
-<button class="art-button" data-work="1" aria-label="Chu！、西村 岳流を拡大" style="left:22.7214%;top:29.1355%;width:7.4219%;height:22.3451%"></button>
+<button class="art-button" data-work="1" aria-label="Chu!、西村 岳流を拡大" style="left:22.7214%;top:29.1355%;width:7.4219%;height:22.3451%"></button>
 <button class="art-button" data-work="2" aria-label="君が世界を創る　だから大丈夫！、西村 朋也を拡大" style="left:36.2305%;top:32.5064%;width:16.2109%;height:27.3182%"></button>
 <button class="art-button" data-work="3" aria-label="梅雨の日向雨、西村 岳流を拡大" style="left:57.7148%;top:31.7553%;width:15.6901%;height:25.0003%"></button>
 <button class="art-button" data-work="4" aria-label="線からいのちへ、西村 朋也を拡大" style="left:81.3151%;top:30.2946%;width:15.3646%;height:24.4612%"></button></section>
@@ -42,7 +42,7 @@ dialog::backdrop{background:rgba(0,0,0,.88)}.zoom-view{position:relative;display
 <dialog id="artZoom" aria-labelledby="zoomTitle"><figure class="zoom-view"><button type="button" class="zoom-close" id="closeZoom" aria-label="閉じる">×</button><img id="zoomImage" alt=""><figcaption class="zoom-caption"><span class="zoom-title" id="zoomTitle"></span><span class="zoom-author" id="zoomAuthor"></span></figcaption></figure></dialog>
 <footer>TAKERU＆TOMOYA GALLERY / 2026</footer>
 <script>
-const works=[{"title":"全部、俺","author":"西村 岳流","src":"zenbu-ore.jpg"},{"title":"Chu！","author":"西村 岳流","src":"chu.jpg"},{"title":"君が世界を創る　だから大丈夫！","author":"西村 朋也","src":"kimi-ga-sekai-wo-tsukuru.jpg"},{"title":"梅雨の日向雨","author":"西村 岳流","src":"tsuyu-no-hinata-ame.webp"},{"title":"線からいのちへ","author":"西村 朋也","src":"sen-kara-inochi-e.webp"}];
+const works=[{"title":"全部、俺","author":"西村 岳流","src":"zenbu-ore.jpg"},{"title":"Chu!","author":"西村 岳流","src":"chu.jpg"},{"title":"君が世界を創る　だから大丈夫！","author":"西村 朋也","src":"kimi-ga-sekai-wo-tsukuru.jpg"},{"title":"梅雨の日向雨","author":"西村 岳流","src":"tsuyu-no-hinata-ame.webp"},{"title":"線からいのちへ","author":"西村 朋也","src":"sen-kara-inochi-e.webp"}];
 const dialog=document.getElementById('artZoom'),zoomImage=document.getElementById('zoomImage'),zoomTitle=document.getElementById('zoomTitle'),zoomAuthor=document.getElementById('zoomAuthor');let trigger=null;
 function openWork(button){const work=works[Number(button.dataset.work)];if(!work)return;trigger=button;zoomImage.src=work.src;zoomImage.alt=work.title;zoomTitle.textContent=work.title;zoomAuthor.textContent=work.author;dialog.showModal();document.body.style.overflow='hidden';document.getElementById('closeZoom').focus();}
 document.querySelectorAll('.art-button').forEach(button=>button.addEventListener('click',()=>openWork(button)));
