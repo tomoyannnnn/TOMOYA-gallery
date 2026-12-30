@@ -1,300 +1,29 @@
 <!doctype html>
-<html lang="ja">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>TAKERU＆TOMOYA GALLERY | 作品展示</title>
-  <style>
-    :root{--bg:#111;--fg:#f7f4ee;--muted:#b8b2a9;--panel:#181818;--accent:#fff}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
-    a{color:inherit;text-decoration:none}button{font:inherit}
-    header{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:18px 26px;background:linear-gradient(180deg,rgba(0,0,0,.82),rgba(0,0,0,0));pointer-events:none}
-    header>*{pointer-events:auto}.brand{font-family:Georgia,serif;font-style:italic;font-size:28px;letter-spacing:.06em}.brand small{display:block;font-family:inherit;font-style:normal;font-size:9px;letter-spacing:.45em;margin-top:3px;color:#ddd}
-    nav{display:flex;gap:22px;font-size:12px;letter-spacing:.12em}nav a{opacity:.82}nav a:hover{opacity:1}
-    .hero{min-height:100svh;display:grid;place-items:center;padding-top:76px;background:#0b0b0b}
-    .gallery-stage{position:relative;width:min(100vw,1600px);aspect-ratio:1.5/1;overflow:hidden;background:#222;box-shadow:0 20px 80px #000}
-    .gallery-stage>img{width:100%;height:100%;display:block;object-fit:cover}
-    .hotspot{position:absolute;border:1.5px solid rgba(255,255,255,0);background:rgba(255,255,255,0);cursor:pointer;border-radius:4px;transition:.2s ease;outline:none}
-    .hotspot::after{content:"タップして作品を見る";position:absolute;left:50%;bottom:8px;transform:translateX(-50%) translateY(8px);white-space:nowrap;background:rgba(0,0,0,.72);color:#fff;padding:6px 9px;border-radius:999px;font-size:10px;letter-spacing:.05em;opacity:0;transition:.2s}
-    .hotspot:hover,.hotspot:focus-visible{border-color:rgba(255,255,255,.8);background:rgba(255,255,255,.05);box-shadow:0 0 0 4px rgba(255,255,255,.08)}
-    .hotspot:hover::after,.hotspot:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
-    .h1{left:17.1%;top:15.5%;width:15.2%;height:43.5%}.h2{left:35.2%;top:32.1%;width:14.2%;height:27.4%}.h3{left:51.1%;top:27.3%;width:24.3%;height:35.7%}.h4{left:75.8%;top:42.3%;width:9.1%;height:22.2%}.h5{left:86.3%;top:42.2%;width:8.5%;height:24.0%}
-    .hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(0,0,0,.7);padding:8px 14px;border-radius:999px;font-size:11px;letter-spacing:.08em;backdrop-filter:blur(8px)}
-    .works{padding:72px 20px 90px;max-width:1200px;margin:auto}.works h2{font-family:Georgia,serif;font-weight:400;font-size:36px;margin:0 0 10px}.works p{color:var(--muted);margin:0 0 28px;font-size:14px;line-height:1.8}
-    .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.card{background:var(--panel);border:1px solid #2d2d2d;padding:0;text-align:left;color:inherit;cursor:pointer}.thumb{aspect-ratio:4/5;background:#222;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:.35s}.card:hover img{transform:scale(1.025)}.meta{padding:12px 13px 14px}.meta strong{display:block;font-size:12px;letter-spacing:.16em}.meta span{display:block;color:var(--muted);font-size:11px;margin-top:6px}
-    .modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modal-inner{position:relative;width:min(1200px,100%);height:min(90svh,900px);display:grid;grid-template-rows:1fr auto;background:#0e0e0e;border:1px solid #2a2a2a;box-shadow:0 30px 100px #000}.image-wrap{min-height:0;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}.image-wrap img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 8px 40px rgba(0,0,0,.4)}
-    .modal-bar{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 16px;border-top:1px solid #292929;background:#151515}.modal-title{font-size:12px;letter-spacing:.15em}.modal-note{font-size:11px;color:var(--muted)}.close{position:absolute;right:12px;top:12px;z-index:2;border:1px solid #555;background:rgba(0,0,0,.65);color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:22px;line-height:1}
-    .shop-btn{border:1px solid #eee;background:#eee;color:#111;padding:10px 14px;font-size:11px;letter-spacing:.08em;cursor:pointer}
-    .shop-btn[disabled]{opacity:.45;cursor:not-allowed}
-    footer{padding:24px 20px 38px;text-align:center;color:#777;font-size:10px;letter-spacing:.1em}
-    @media (max-width:900px){nav{display:none}.hero{padding-top:0;min-height:auto}.gallery-stage{margin-top:0;width:100%;aspect-ratio:1.5/1}.hint{bottom:10px;font-size:9px}.grid{grid-template-columns:repeat(2,1fr)}.works{padding-top:48px}.brand{font-size:22px}header{padding:14px 16px}.hotspot::after{display:none}}
-    @media (max-width:560px){.gallery-stage{margin-top:60px}.works h2{font-size:30px}.grid{gap:10px}.modal{padding:0}.modal-inner{height:100svh;border:0}.modal-bar{align-items:flex-start;flex-direction:column;padding-right:70px}.shop-btn{width:100%}}
-    .sketch-section{background:#f6f4f0;color:#262626;padding:85px 20px 100px}
-    .sketch-intro{text-align:center;max-width:760px;margin:0 auto 54px}
-    .sketch-eyebrow{font-size:12px;letter-spacing:.32em;color:#81796f}
-    .sketch-intro h2{font-size:clamp(30px,5vw,48px);font-weight:400;margin:16px 0}
-    .sketch-intro p{font-size:14px;line-height:1.9;color:#706b66}
-    .wall{max-width:1100px;margin:0 auto 100px;scroll-margin-top:80px}
-    .wall:last-child{margin-bottom:0}
-    .wall-heading{text-align:center;margin-bottom:46px}
-    .wall-heading small{display:block;color:#999087;letter-spacing:.3em;font-size:12px;margin-bottom:12px}
-    .wall-heading h3{font-size:26px;font-weight:400;margin:0}
-    .sketch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-    .sketch-card{display:block;width:100%;border:0;background:transparent;color:inherit;text-align:center;cursor:pointer;padding:0}
-    .sketch-frame{background:#fff;border:10px solid #fff;box-shadow:0 8px 20px #0002;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;overflow:hidden}
-    .sketch-frame img{width:100%;height:100%;object-fit:contain;display:block}
-    .sketch-name{display:block;margin-top:17px;font-size:16px}.sketch-info{display:block;margin-top:7px;color:#8a8580;font-size:12px}
-    .sketch-card:hover .sketch-frame,.sketch-card:focus-visible .sketch-frame{box-shadow:0 12px 26px #0004}
-    .wall-nav{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:25px 0 0}
-    .wall-nav a{border:1px solid #d4cec7;border-radius:50px;padding:9px 16px;font-size:12px}
-    .wall-nav a:hover{background:#e9e4de}
-    @media(max-width:800px){.sketch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}.wall{margin-bottom:80px}}
-    @media(max-width:440px){.sketch-section{padding:60px 18px}.sketch-frame{border-width:7px}.sketch-grid{gap:36px 16px}.wall-heading{margin-bottom:34px}}
-  .brand{white-space:nowrap}.brand-amp{font-size:.72em;font-weight:400}.three-d-entry{max-width:640px;margin:32px auto 35px;padding:28px 24px 30px;border:1px solid #b8b1a4;background:linear-gradient(145deg,#f7f4ee,#eae5db);color:#292822;text-align:center;box-shadow:0 12px 35px #00000012}.entry-kicker{display:block;font:11px Georgia,serif;letter-spacing:.22em;color:#756f66}.three-d-entry h3{font-size:clamp(21px,3vw,29px);font-weight:400;letter-spacing:.09em;margin:12px 0}.three-d-entry p{font-size:13px;line-height:1.9;color:#555047;margin:8px 0 20px}.three-d-link{display:inline-flex;align-items:center;justify-content:center;gap:22px;min-height:48px;padding:11px 23px;background:#33332e;color:#fff;text-decoration:none;font-size:13px;letter-spacing:.08em;border:1px solid #33332e;transition:background .2s}.three-d-link:hover,.three-d-link:focus-visible{background:#625b50;color:#fff}@media(max-width:650px){.brand{font-size:clamp(14px,4.3vw,22px)!important}.three-d-entry{padding:24px 16px}.three-d-link{width:100%}}
-    .mobile-digital-link{display:none}
-    @media(max-width:900px){.mobile-digital-link{display:inline-block;background:#f4f0e9;color:#222;font-size:11px;font-weight:700;letter-spacing:.03em;padding:10px 12px;border-radius:3px;white-space:nowrap}}
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TAKERU &amp; TOMOYA GALLERY</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#10100f;color:#e5dbca}body{font-family:Arial,sans-serif}header{height:112px;background:#10100f;border-bottom:1px solid #3b352e;text-align:center;position:relative;z-index:2}a{color:inherit;text-decoration:none}.brand{display:block;height:62px;padding:14px 16px 0;font:400 34px/42px Georgia,"Times New Roman",serif;letter-spacing:3px}.menu{display:flex;align-items:center;justify-content:center;gap:0;height:50px;margin:auto;max-width:748px}.menu>a,.menu>details{position:relative;display:flex;justify-content:center;align-items:center;flex:1;height:50px;white-space:nowrap;font:500 15px/1 Arial,sans-serif;letter-spacing:2.1px;color:#d5d0c8}.menu>a[aria-current="page"]{color:#eddfc3}.menu>a[aria-current="page"]:after{content:"";position:absolute;bottom:10px;width:60px;height:2px;background:#c5a77b}.menu a:hover,.menu summary:hover{color:#fff}.menu summary{cursor:pointer;list-style:none;padding:17px 0}.menu summary::-webkit-details-marker{display:none}.dropdown{position:absolute;top:49px;left:50%;transform:translateX(-50%);min-width:220px;text-align:left;padding:8px;background:#181612;border:1px solid #554b3c;box-shadow:0 12px 24px #0008}.dropdown a{display:block;padding:12px;font:13px/1.5 sans-serif;letter-spacing:.04em}.dropdown a:hover{background:#302a22}.stage{width:100%;max-width:1920px;margin:auto}.stage img{display:block;width:100%;height:auto}
+@media(max-width:650px){header{height:auto}.brand{height:auto;font-size:clamp(16px,4.8vw,27px);letter-spacing:1.1px;line-height:1.4;padding:13px 10px 8px}.menu{height:42px;max-width:100%;padding:0 4px}.menu>a,.menu>details{height:42px;font-size:clamp(7px,1.85vw,11px);letter-spacing:.03em}.menu>a[aria-current="page"]:after{width:60%;bottom:5px}.menu summary{padding:12px 0}.dropdown{top:42px;left:0;transform:none}}
 
-    /* Gallery selection menu: desktop and mobile */
-    .main-nav{align-items:center;gap:30px}
-    .gallery-menu{position:relative;letter-spacing:.1em}
-    .gallery-menu summary{cursor:pointer;list-style:none;white-space:nowrap;padding:8px 3px;color:#f7f4ee;user-select:none}
-    .gallery-menu summary::-webkit-details-marker{display:none}
-    .gallery-menu summary:focus-visible{outline:2px solid #fff;outline-offset:4px}
-    .menu-caret{font-size:17px;vertical-align:1px;margin-left:4px}
-    .gallery-dropdown{position:absolute;right:0;top:calc(100% + 10px);width:min(330px,calc(100vw - 30px));padding:8px;background:#242320;border:1px solid #59554e;box-shadow:0 16px 45px #000a;border-radius:5px;z-index:80;letter-spacing:normal}
-    .gallery-dropdown a{display:block;padding:12px 14px;color:#fff;border-radius:3px;font-size:13px;line-height:1.5;opacity:1}
-    .gallery-dropdown a:hover,.gallery-dropdown a:focus-visible{background:#464139}
-    .gallery-dropdown a span{display:block;color:#c4bbb0;font-size:10px;letter-spacing:.12em;margin-top:2px}
-    @media(max-width:900px){header .main-nav{display:flex;gap:12px;font-size:12px}.gallery-dropdown{right:0}}
-    @media(max-width:560px){header{padding:12px 12px;gap:6px}.brand{font-size:clamp(13px,4vw,19px)!important}.main-nav{gap:8px}.main-nav>a,.gallery-menu summary{font-size:11px}.gallery-dropdown{position:fixed;top:63px;right:10px;width:min(320px,calc(100vw - 20px))}}
-  
-    /* Real, visible, keyboard-accessible navigation; overrides legacy nav{display:none}. */
-    .gallery-stage > nav.image-nav{display:flex!important;position:absolute;z-index:90;top:9.5%;left:0;right:0;width:100%;height:17%;padding:4px clamp(12px,3vw,46px) 4px;align-items:flex-end;justify-content:space-between;gap:8px;background:#090909;pointer-events:auto;overflow:visible}
-    .gallery-stage > nav.image-nav > a,.gallery-stage > nav.image-nav > details{position:relative!important;top:auto!important;left:auto!important;width:auto!important;height:auto!important;display:block;flex:0 0 auto;pointer-events:auto;color:#f5f5f5;font-size:clamp(11px,1.35vw,17px);letter-spacing:.07em;text-decoration:none}
-    .gallery-stage > nav.image-nav > a{padding:11px 6px}
-    .gallery-stage > nav.image-nav summary{display:block!important;position:relative!important;top:auto!important;left:auto!important;width:auto!important;height:auto!important;color:#f5f5f5;font-size:clamp(11px,1.35vw,17px);padding:11px 18px 11px 6px;cursor:pointer;list-style:none}
-    .gallery-stage > nav.image-nav summary::-webkit-details-marker{display:none}
-    .gallery-stage > nav.image-nav summary::after{content:'⌄';position:absolute;right:0;top:7px;color:#fff;font-size:20px}
-    .gallery-stage > nav.image-nav a:hover,.gallery-stage > nav.image-nav summary:hover{color:#d5c8b7}
-    .gallery-stage > nav.image-nav a:focus-visible,.gallery-stage > nav.image-nav summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
-    .gallery-stage > nav.image-nav .gallery-dropdown{position:absolute!important;z-index:100;top:100%;left:0;right:auto;width:min(310px,88vw);padding:8px;background:#22211f;border:1px solid #6e675e;border-radius:4px;box-shadow:0 15px 40px #000b;pointer-events:auto}
-    .gallery-stage > nav.image-nav .gallery-dropdown a{position:relative!important;top:auto!important;left:auto!important;width:auto!important;height:auto!important;display:block;padding:13px;color:#fff;font-size:13px;line-height:1.5;pointer-events:auto}
-    .gallery-stage > nav.image-nav .gallery-dropdown a span{display:block;font-size:10px;color:#bbb2a6}
-    .gallery-stage > nav.image-nav .gallery-dropdown a:hover{background:#464139}
-    .gallery-stage{overflow:visible}
-    .hero{padding-top:0}
-    @media(max-width:700px){
-      .gallery-stage > nav.image-nav{top:9.5%;height:auto;min-height:60px;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 10px;padding:20px 8px 9px}
-      .gallery-stage > nav.image-nav > a,.gallery-stage > nav.image-nav > details,.gallery-stage > nav.image-nav summary{font-size:11px;padding:8px 3px}
-      .gallery-stage > nav.image-nav summary{padding-right:17px}
-      .gallery-stage > nav.image-nav summary::after{top:3px}
-      .gallery-stage > nav.image-nav .gallery-dropdown{top:100%;left:-55px;width:min(310px,90vw)}
-      .gallery-stage{margin-top:0!important}
-    }
-    .works[hidden]{display:none!important}
-    .gallery-stage > nav.image-nav{top:9.5%!important}
-    @media(max-width:700px){.gallery-stage > nav.image-nav{top:9.5%!important}}
-  
-/* FINAL: use the navigation already drawn in gallery.png, without a second bar. */
-.gallery-stage > nav.image-nav{position:absolute!important;z-index:90!important;top:0!important;left:0!important;right:0!important;width:100%!important;height:12%!important;min-height:0!important;padding:0!important;margin:0!important;display:block!important;background:transparent!important;overflow:visible!important;pointer-events:none!important}
-.gallery-stage > nav.image-nav > a,.gallery-stage > nav.image-nav > details{position:absolute!important;top:0!important;height:100%!important;width:auto!important;display:block!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;pointer-events:auto!important;color:transparent!important;font-size:0!important}
-.gallery-stage > nav.image-nav > .nav-home{left:39%!important;width:7%!important}
-.gallery-stage > nav.image-nav > .nav-gallery{left:46.5%!important;width:9%!important}
-.gallery-stage > nav.image-nav > .nav-about{left:56.5%!important;width:8%!important}
-.gallery-stage > nav.image-nav > .nav-shop{left:65%!important;width:7%!important}
-.gallery-stage > nav.image-nav > .nav-exhibition{left:72.5%!important;width:12%!important}
-.gallery-stage > nav.image-nav > .nav-contact{left:84%!important;width:10%!important}
-.gallery-stage > nav.image-nav > .nav-gallery > summary{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;padding:0!important;background:transparent!important;color:transparent!important;font-size:0!important;cursor:pointer!important;list-style:none!important}
-.gallery-stage > nav.image-nav > .nav-gallery > summary::after{content:none!important}
-.gallery-stage > nav.image-nav .gallery-dropdown{position:absolute!important;top:100%!important;left:0!important;display:block!important;width:280px!important;padding:8px!important;background:#242320!important;border:1px solid #655c52!important;border-radius:4px!important;box-shadow:0 12px 28px #000a!important;z-index:200!important;pointer-events:auto!important}
-.gallery-stage > nav.image-nav .gallery-dropdown a{position:static!important;display:block!important;color:white!important;font-size:13px!important;padding:12px!important;width:auto!important;height:auto!important;line-height:1.5!important;pointer-events:auto!important}
-.gallery-stage > nav.image-nav .gallery-dropdown a span{display:block;color:#c5bdb1;font-size:10px}
-.gallery-stage > nav.image-nav .gallery-dropdown a:hover{background:#494239}
-.gallery-stage > nav.image-nav a:focus-visible,.gallery-stage > nav.image-nav summary:focus-visible{outline:2px solid #e2d1b3!important;outline-offset:-2px}
-/* On narrow screens, the baked-in labels are too small; show one compact functional bar. */
-@media(max-width:700px){
-.gallery-stage > nav.image-nav{top:0!important;height:auto!important;min-height:42px!important;background:#0d0c0b!important;display:flex!important;align-items:center!important;justify-content:space-around!important;gap:0!important;pointer-events:auto!important}
-.gallery-stage > nav.image-nav > a,.gallery-stage > nav.image-nav > details{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:42px!important;color:#fff!important;font-size:10px!important;padding:14px 3px!important}
-.gallery-stage > nav.image-nav > .nav-gallery > summary{position:relative!important;inset:auto!important;color:#fff!important;font-size:10px!important;padding:0!important;width:auto!important;height:auto!important}
-.gallery-stage > nav.image-nav .gallery-dropdown{top:100%!important;left:-45px!important;width:min(280px,85vw)!important}
-.gallery-stage{margin-top:0!important}
-}
+.stage{position:relative}.art-button{position:absolute;display:block;background:transparent;border:0;border-radius:2px;padding:0;cursor:zoom-in;touch-action:manipulation}.art-button:hover,.art-button:focus-visible{outline:2px solid rgba(255,249,235,.78);outline-offset:3px;background:rgba(255,255,255,.035)}
+dialog{padding:0;border:1px solid #544b40;background:#151412;color:#eee8de;width:min(1100px,94vw);max-width:94vw;max-height:94dvh;overflow:auto;box-shadow:0 16px 60px #0009}
+dialog::backdrop{background:rgba(0,0,0,.88)}.zoom-view{position:relative;display:flex;flex-direction:column;align-items:center;padding:18px 18px 19px;gap:12px;margin:0}.zoom-view img{display:block;object-fit:contain;max-width:100%;width:auto;height:auto;max-height:calc(90dvh - 120px);margin:auto}.zoom-caption{text-align:center;padding:5px 12px 2px;line-height:1.5}.zoom-title{display:block;font-size:clamp(17px,3vw,22px);font-weight:500;white-space:pre-line}.zoom-author{display:block;color:#c5baaa;font-size:14px;margin-top:4px}.zoom-close{position:absolute;top:9px;right:9px;z-index:1;background:#171513dc;border:1px solid #b9b0a4;color:#fff;width:40px;height:40px;font-size:25px;border-radius:50%;cursor:pointer}.zoom-close:hover,.zoom-close:focus-visible{background:#51483b}@media(max-width:650px){.zoom-view{padding:12px 9px;gap:9px}.zoom-view img{max-height:calc(88dvh - 108px)}.zoom-close{width:36px;height:36px}}
 
-/* 2026-10-28: real navigation overlay; hides rasterized logo and fixed HOME underline */
-.gallery-stage > nav.image-nav.new-top-nav{
-  position:absolute!important;top:0!important;left:0!important;right:0!important;
-  width:100%!important;height:12.5%!important;min-height:58px!important;
-  z-index:120!important;display:flex!important;align-items:center!important;
-  justify-content:flex-end!important;gap:clamp(12px,2.6vw,44px)!important;
-  padding:0 clamp(15px,2.8vw,48px)!important;
-  background:linear-gradient(90deg,#141211 0%,#141211 35%,#0b0b0b 100%)!important;
-  pointer-events:auto!important;
-}
-.gallery-stage > nav.new-top-nav > .site-name{
-  display:block!important;position:relative!important;left:auto!important;top:auto!important;
-  width:auto!important;height:auto!important;flex:0 0 auto!important;margin-right:auto!important;
-  color:#f3f0eb!important;font-family:Arial,"Yu Gothic",sans-serif!important;
-  font-weight:600!important;letter-spacing:.08em!important;
-  font-size:clamp(12px,1.25vw,19px)!important;white-space:nowrap!important;
-  padding:8px 0!important;
-}
-.gallery-stage > nav.new-top-nav > a:not(.site-name),
-.gallery-stage > nav.new-top-nav > details{
-  position:relative!important;left:auto!important;top:auto!important;
-  width:auto!important;height:auto!important;padding:10px 0!important;
-  font-size:clamp(10px,1vw,15px)!important;color:#eee!important;
-  letter-spacing:.09em!important;white-space:nowrap!important;
-}
-.gallery-stage > nav.new-top-nav > details > summary{
-  position:relative!important;inset:auto!important;width:auto!important;height:auto!important;
-  padding:0 14px 0 0!important;color:#eee!important;
-  font-size:clamp(10px,1vw,15px)!important;letter-spacing:.09em!important;
-}
-.gallery-stage > nav.new-top-nav > details > summary::after{
-  content:"⌄"!important;position:absolute!important;right:0!important;top:-2px!important;
-  font-size:15px!important;color:#eee!important;
-}
-.gallery-stage > nav.new-top-nav > a:not(.site-name)::after,
-.gallery-stage > nav.new-top-nav > details::after{
-  content:"";position:absolute;bottom:3px;left:0;width:100%;height:2px;
-  background:#f5f2ed;opacity:0;transform:scaleX(.6);transition:opacity .2s,transform .2s;
-  pointer-events:none;
-}
-.gallery-stage > nav.new-top-nav > a.is-active::after,
-.gallery-stage > nav.new-top-nav > details.is-active::after{
-  opacity:1;transform:scaleX(1);
-}
-.gallery-stage > nav.new-top-nav .gallery-dropdown{
-  top:calc(100% + 12px)!important;left:0!important;
-  width:min(310px,86vw)!important;z-index:300!important;
-}
-.gallery-stage > nav.new-top-nav .gallery-dropdown a{
-  font-size:13px!important;color:#fff!important;
-}
-@media(max-width:900px){
- .gallery-stage > nav.image-nav.new-top-nav{
-  height:auto!important;min-height:0!important;flex-wrap:wrap!important;
-  justify-content:center!important;gap:4px 15px!important;padding:10px 12px!important;
- }
- .gallery-stage > nav.new-top-nav > .site-name{
-  width:100%!important;text-align:center!important;margin:0!important;font-size:13px!important;
- }
- .gallery-stage > nav.new-top-nav > a:not(.site-name),
- .gallery-stage > nav.new-top-nav > details,
- .gallery-stage > nav.new-top-nav > details > summary{font-size:11px!important}
- .gallery-stage > nav.new-top-nav .gallery-dropdown{left:-55px!important}
-}
-
-/* Unified six-item navigation */
-.gallery-stage{overflow:visible!important}
-.gallery-stage>img{display:block;width:100%;height:100%;object-fit:cover}
-.gallery-stage>.site-navigation{position:absolute!important;inset:0 0 auto 0!important;z-index:200!important;min-height:76px;display:grid!important;grid-template-columns:minmax(180px,1.7fr) minmax(0,4.5fr);align-items:center;gap:16px;padding:12px clamp(18px,2.5vw,40px)!important;background:#11100f!important;color:#f6f3ef!important;box-sizing:border-box}
-.site-navigation .site-name{display:block!important;position:static!important;color:#f6f3ef!important;font:600 clamp(13px,1.2vw,19px)/1.35 Arial,'Yu Gothic',sans-serif!important;letter-spacing:.04em!important;white-space:normal;text-decoration:none}
-.site-navigation .nav-links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;gap:3px}
-.site-navigation .nav-links>a,.site-navigation .nav-links>details{display:flex!important;position:relative!important;inset:auto!important;align-items:center;justify-content:center;min-width:0!important;width:auto!important;height:auto!important;min-height:45px!important;margin:0!important;padding:8px 3px!important;flex:none!important;background:none!important;border:0!important;box-sizing:border-box;white-space:nowrap;color:#eae6e0!important;font:400 clamp(10px,.95vw,15px)/1.4 Arial,sans-serif!important;letter-spacing:.06em;text-decoration:none;cursor:pointer;pointer-events:auto!important}
-.site-navigation .nav-links>details>summary{position:static!important;display:flex!important;align-items:center;justify-content:center;width:100%!important;height:100%!important;padding:0!important;list-style:none!important;color:#eae6e0!important;font:inherit!important;cursor:pointer}
-.site-navigation .nav-links>details>summary::-webkit-details-marker{display:none}
-.site-navigation .nav-links>details>summary::after{content:'⌄';margin-left:5px;font-size:15px;line-height:1}
-.site-navigation .nav-links>a::after,.site-navigation .nav-links>details::after{content:''!important;position:absolute!important;left:12%!important;right:12%!important;bottom:1px!important;width:auto!important;height:2px!important;background:#fff!important;opacity:0!important;transform:none!important}
-.site-navigation .nav-links>.is-active::after,.site-navigation .nav-links>details[open]::after{opacity:1!important}
-.site-navigation .gallery-dropdown{position:absolute!important;top:calc(100% + 5px)!important;left:0!important;width:min(310px,85vw)!important;padding:8px!important;background:#22211f!important;border:1px solid #655d54!important;border-radius:4px!important;box-shadow:0 12px 30px #000a!important;z-index:400!important;display:block!important}
-.site-navigation .gallery-dropdown a{display:block!important;position:static!important;width:auto!important;height:auto!important;padding:12px 14px!important;font-size:13px!important;line-height:1.4!important;color:#fff!important;text-decoration:none!important;white-space:normal!important}
-.site-navigation .gallery-dropdown a:hover{background:#403c36!important}
-.site-navigation .gallery-dropdown a span{display:block;font-size:10px;color:#bcb4aa}
-.site-navigation .nav-links>a:hover,.site-navigation summary:hover{color:#fff!important}
-@media(max-width:780px){.gallery-stage>.site-navigation{grid-template-columns:1fr;gap:6px;min-height:88px;padding:8px 8px!important}.site-navigation .site-name{text-align:center;font-size:12px!important}.site-navigation .nav-links{gap:0}.site-navigation .nav-links>a,.site-navigation .nav-links>details{font-size:clamp(8px,1.7vw,12px)!important;min-height:35px!important;letter-spacing:0!important}.site-navigation .gallery-dropdown{left:-30px!important}.gallery-stage{margin-top:0!important}}
-
-
-/* Compact, balanced navigation: original image header is cropped, not covered. */
-.gallery-stage{overflow:visible!important;aspect-ratio:1.5/1!important}
-.gallery-stage::before{display:none!important;content:none!important}
-.gallery-stage>.site-navigation{
- position:absolute!important;inset:0 0 auto 0!important;z-index:210!important;
- height:clamp(54px,5.2vw,76px)!important;min-height:0!important;
- display:grid!important;grid-template-columns:minmax(220px,1.8fr) minmax(0,5fr)!important;
- gap:clamp(8px,1.5vw,24px)!important;align-items:center!important;
- padding:5px clamp(12px,1.8vw,30px)!important;background:#12100f!important;
-}
-.site-navigation .site-name{
- font-family:Georgia,'Times New Roman',serif!important;font-style:italic!important;
- font-weight:400!important;font-size:clamp(15px,1.5vw,24px)!important;
- line-height:1.15!important;letter-spacing:.015em!important;white-space:nowrap!important;
-}
-.site-navigation .nav-links{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:0!important;width:100%!important}
-.site-navigation .nav-links>a,.site-navigation .nav-links>details{min-height:39px!important;padding:6px 2px!important;font-size:clamp(9px,.88vw,14px)!important;letter-spacing:.025em!important}
-.gallery-stage>img{
- position:absolute!important;left:0!important;top:clamp(54px,5.2vw,76px)!important;
- width:100%!important;height:calc(100% - clamp(54px,5.2vw,76px))!important;
- object-fit:cover!important;object-position:center bottom!important;
-}
-.gallery-stage>.hotspot{transform:translateY(-1.5%)}
-@media(max-width:800px){
- .gallery-stage>.site-navigation{height:83px!important;grid-template-columns:1fr!important;gap:2px!important;padding:7px 9px!important}
- .site-navigation .site-name{font-size:clamp(15px,3.2vw,21px)!important;text-align:center!important}
- .site-navigation .nav-links>a,.site-navigation .nav-links>details{min-height:32px!important;font-size:clamp(8px,1.7vw,11px)!important}
- .gallery-stage>img{top:83px!important;height:calc(100% - 83px)!important}
-}
-
-/* Smartphone layout: keep the original gallery artwork visible below a compact menu. */
-@media (max-width:800px){
-  .hero{display:block!important;min-height:0!important;padding:0!important}
-  .gallery-stage{width:100%!important;height:auto!important;aspect-ratio:auto!important;overflow:visible!important;box-shadow:none!important;background:#111!important}
-  .gallery-stage>.site-navigation{position:relative!important;inset:auto!important;height:auto!important;min-height:0!important;display:grid!important;grid-template-columns:1fr!important;gap:5px!important;padding:10px 7px 7px!important;background:#11100f!important}
-  .site-navigation .site-name{font-size:clamp(15px,4vw,21px)!important;text-align:center!important;white-space:normal!important}
-  .site-navigation .nav-links{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:0!important}
-  .site-navigation .nav-links>a,.site-navigation .nav-links>details{min-height:35px!important;padding:5px 1px!important;font-size:clamp(8px,2vw,11px)!important;letter-spacing:0!important}
-  .gallery-stage>img{position:relative!important;left:auto!important;top:auto!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;clip-path:inset(10% 0 0 0);margin-top:-6.6667vw!important}
-  .gallery-stage>.hotspot{transform:none!important}
-  .gallery-stage>.h1{top:calc(74px + 9vw)!important}
-  .gallery-stage>.hint{bottom:12px!important;font-size:9px!important;max-width:90%;text-align:center}
-}
-
-/* Exhibition entrance cards: below the existing homepage gallery. */
-.exhibition-entrances{background:#151515;padding:56px 24px 80px;color:#f7f4ee}
-.entrances-inner{max-width:1060px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.entrance-card{display:block;padding:38px 34px;border:1px solid #655e55;background:#211f1d;text-decoration:none;color:inherit;transition:background .2s,border-color .2s}
-.entrance-card:hover,.entrance-card:focus-visible{background:#302c28;border-color:#c8b9a6}
-.entrance-label{font:11px Georgia,serif;letter-spacing:.19em;color:#c7b7a2}
-.entrance-card h2{font-size:clamp(20px,2.5vw,29px);font-weight:400;margin:16px 0 12px}
-.entrance-card p{font-size:13px;line-height:1.9;color:#c5c0b8;margin:0 0 26px}
-.entrance-go{font-size:13px;letter-spacing:.07em;border-bottom:1px solid #c7b7a2;padding-bottom:5px}
-@media(max-width:700px){.exhibition-entrances{padding:30px 18px 54px}.entrances-inner{grid-template-columns:1fr;gap:16px}.entrance-card{padding:26px 22px}}
-</style>
-</head>
-<body>
-
-
-<main>
-  <section class="hero" id="gallery" aria-label="オンライン展示室">
-    <div class="gallery-stage">
-      <nav class="site-navigation" aria-label="メインメニュー">
-<a class="site-name" href="index.html">TAKERU &amp; TOMOYA GALLERY</a>
-<div class="nav-links">
-<a class="nav-home is-active" href="index.html">HOME</a>
-<details class="nav-gallery"><summary>GALLERY</summary><div class="gallery-dropdown">
-<a href="index.html#works">朋也の作品展示 <span>TOMOYA / WORKS</span></a>
-<a href="sketch-3d-motif-rotation-fixed.html">岳流の3D展示室 <span>3D EXHIBITION</span></a>
-<a href="digital-gallery.html">岳流のデジタルアート <span>DIGITAL ART</span></a>
-</div></details>
-<a class="nav-about" href="about.html">ABOUT</a>
-<a class="nav-shop" href="shop.html">SHOP</a>
-<a class="nav-exhibition" href="exhibition.html">EXHIBITION</a>
-<a class="nav-contact" href="contact.html">CONTACT</a>
-</div></nav>
-
-      <img src="gallery.png" alt="オンラインギャラリー展示室" />
-      <button class="hotspot h1" data-work="0" aria-label="WORK 01 を開く"></button>
-      <button class="hotspot h2" data-work="1" aria-label="WORK 02 を開く"></button>
-      <button class="hotspot h3" data-work="2" aria-label="WORK 03 を開く"></button>
-      <button class="hotspot h4" data-work="3" aria-label="WORK 04 を開く"></button>
-      <button class="hotspot h5" data-work="4" aria-label="WORK 05 を開く"></button>
-      <div class="hint">作品をタップすると正面画像が開きます</div>
-    </div>
-  </section>
-
-  <section class="works" id="works" hidden>
+.works[hidden]{display:none}.works{max-width:1200px;margin:auto;padding:56px 22px 64px;color:#eee8de}.works h2{font-size:30px;font-weight:400;margin:0 0 10px}.works p{color:#c7bfb2;font-size:14px;line-height:1.8;margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.card{border:1px solid #39332b;background:#1c1916;color:#eee8de;padding:0;text-align:left;cursor:pointer}.card .thumb{height:auto;aspect-ratio:4/5;background:#171512;display:flex;align-items:center;justify-content:center}.card img{width:100%;height:100%;object-fit:contain}.meta{padding:12px 10px;display:block;font-size:13px;line-height:1.5}.meta small{display:block;color:#c7bfb2;margin-top:3px}.exhibition-entrances{background:#151515;padding:56px 24px 70px;color:#f7f4ee}.entrances-inner{max-width:1060px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.entrance-card{display:block;padding:38px 34px;border:1px solid #655e55;background:#211f1d;color:inherit;transition:background .2s,border-color .2s}.entrance-card:hover,.entrance-card:focus-visible{background:#302c28;border-color:#c8b9a6}.entrance-label{font:11px Georgia,serif;letter-spacing:.19em;color:#c7b7a2}.entrance-card h2{font-size:clamp(20px,2.5vw,29px);font-weight:400;margin:16px 0 12px}.entrance-card p{font-size:13px;line-height:1.9;color:#c5c0b8;margin:0 0 26px}.entrance-go{font-size:13px;letter-spacing:.07em;border-bottom:1px solid #c7b7a2;padding-bottom:5px}footer{padding:28px 15px 36px;text-align:center;color:#8d867d;font-size:11px;letter-spacing:.08em}
+.menu>details.is-active>summary{color:#eddfc3}
+@media(max-width:700px){.works{padding:30px 18px 42px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.exhibition-entrances{padding:30px 18px 54px}.entrances-inner{grid-template-columns:1fr;gap:16px}.entrance-card{padding:26px 22px}}
+</style></head><body>
+<header><a class="brand" href="index.html">TAKERU &amp; TOMOYA GALLERY</a><nav class="menu" aria-label="メインメニュー">
+<a aria-current="page" href="index.html">HOME</a>
+<details><summary>GALLERY</summary><div class="dropdown"><a href="index.html#works">朋也の作品展示</a><a href="sketch-3d-motif-rotation-fixed.html">岳流の3Dスケッチ展示室</a><a href="painting-gallery.html">岳流の絵画展示室</a><a href="digital-gallery.html">岳流のデジタルアート</a></div></details>
+<a href="about.html">ABOUT</a><a href="shop.html">SHOP</a><a href="exhibition.html">EXHIBITION</a><a href="contact.html">CONTACT</a>
+</nav></header><main><section class="stage" id="gallery" aria-label="オンラインギャラリー"><img src="home-gallery-20261231.png" alt="岳流と朋也の5作品を展示したオンラインギャラリー"><button class="art-button" data-work="0" aria-label="全部、俺、西村 岳流を拡大" style="left:1.3346%;top:16.2373%;width:15.5599%;height:40.0814%"></button>
+<button class="art-button" data-work="1" aria-label="Chu！、西村 岳流を拡大" style="left:22.7214%;top:29.1355%;width:7.4219%;height:22.3451%"></button>
+<button class="art-button" data-work="2" aria-label="君が世界を創る　だから大丈夫！、西村 朋也を拡大" style="left:36.2305%;top:32.5064%;width:16.2109%;height:27.3182%"></button>
+<button class="art-button" data-work="3" aria-label="梅雨の日向雨、西村 岳流を拡大" style="left:57.7148%;top:31.7553%;width:15.6901%;height:25.0003%"></button>
+<button class="art-button" data-work="4" aria-label="線からいのちへ、西村 朋也を拡大" style="left:81.3151%;top:30.2946%;width:15.3646%;height:24.4612%"></button></section>
+<section class="works" id="works" hidden>
     <h2>朋也の作品一覧</h2>
-    <p>展示室に飾られている5点を、ここから個別に拡大できます。</p>
+    <p>朋也の既存の作品を、ここから個別に拡大して鑑賞できます。</p>
     <div class="grid" id="worksGrid"></div>
   </section>
   <section class="exhibition-entrances" aria-label="岳流の展示室への入口">
@@ -315,69 +44,22 @@
     </div>
   </section>
 </main>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="作品詳細">
-  <div class="modal-inner">
-    <button class="close" id="closeBtn" aria-label="閉じる">×</button>
-    <div class="image-wrap"><img id="modalImg" src="" alt="" /></div>
-    <div class="modal-bar">
-      <div><div class="modal-title" id="modalTitle"></div><div class="modal-note">作品画像の拡大表示</div></div>
-      <button class="shop-btn" disabled>PRINT SHOP（準備中）</button>
-    </div>
-  </div>
-</div>
-
+<dialog id="artZoom" aria-labelledby="zoomTitle"><figure class="zoom-view"><button type="button" class="zoom-close" id="closeZoom" aria-label="閉じる">×</button><img id="zoomImage" alt=""><figcaption class="zoom-caption"><span class="zoom-title" id="zoomTitle"></span><span class="zoom-author" id="zoomAuthor"></span></figcaption></figure></dialog>
 <footer>TAKERU＆TOMOYA GALLERY / 2026</footer>
-
 <script>
-const works = [
-  {id:'WORK 01', src:'work01.jpeg', alt:'サングラスをかけたペンギンの作品'},
-  {id:'WORK 02', src:'work02.jpeg', alt:'子どもが絵を描く場面を描いた作品'},
-  {id:'WORK 03', src:'work03.jpeg', alt:'海や子どもの情景を組み合わせたカラフルな作品'},
-  {id:'WORK 04', src:'work04.jpeg', alt:'複数の表情を持つ小さな立体作品'},
-  {id:'WORK 05', src:'work05.jpeg', alt:'カラフルな顔の立体作品'}
-];
-const modal = document.getElementById('modal');
-const modalImg = document.getElementById('modalImg');
-const modalTitle = document.getElementById('modalTitle');
-const closeBtn = document.getElementById('closeBtn');
-const grid = document.getElementById('worksGrid');
+const works=[{"title":"全部、俺","author":"西村 岳流","src":"home-gallery-art/zenbu-ore.jpg"},{"title":"Chu！","author":"西村 岳流","src":"home-gallery-art/chu.jpg"},{"title":"君が世界を創る　だから大丈夫！","author":"西村 朋也","src":"home-gallery-art/kimi-ga-sekai-wo-tsukuru.jpg"},{"title":"梅雨の日向雨","author":"西村 岳流","src":"home-gallery-art/tsuyu-no-hinata-ame.webp"},{"title":"線からいのちへ","author":"西村 朋也","src":"home-gallery-art/sen-kara-inochi-e.webp"},{"title":"WORK 01","src":"work01.jpeg","author":"西村 朋也","alt":"サングラスをかけたペンギンの作品"},{"title":"WORK 02","src":"work02.jpeg","author":"西村 朋也","alt":"子どもが絵を描く場面を描いた作品"},{"title":"WORK 03","src":"work03.jpeg","author":"西村 朋也","alt":"海や子どもの情景を組み合わせたカラフルな作品"},{"title":"WORK 04","src":"work04.jpeg","author":"西村 朋也","alt":"複数の表情を持つ小さな立体作品"},{"title":"WORK 05","src":"work05.jpeg","author":"西村 朋也","alt":"カラフルな顔の立体作品"}];
+const dialog=document.getElementById('artZoom'),zoomImage=document.getElementById('zoomImage'),zoomTitle=document.getElementById('zoomTitle'),zoomAuthor=document.getElementById('zoomAuthor');let trigger=null;
+function openWork(button){const work=works[Number(button.dataset.work)];if(!work)return;trigger=button;zoomImage.src=work.src;zoomImage.alt=work.title;zoomTitle.textContent=work.title;zoomAuthor.textContent=work.author;dialog.showModal();document.body.style.overflow='hidden';document.getElementById('closeZoom').focus();}
+document.querySelectorAll('.art-button').forEach(button=>button.addEventListener('click',()=>openWork(button)));
+document.getElementById('closeZoom').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+dialog.addEventListener('close',()=>{document.body.style.overflow='';zoomImage.removeAttribute('src');trigger?.focus()});
 
-function openWork(i){
-  const w=works[i]; modalImg.src=w.src; modalImg.alt=w.alt; modalTitle.textContent=w.id;
-  modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; closeBtn.focus();
-}
-function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-
-document.querySelectorAll('.hotspot').forEach(btn=>btn.addEventListener('click',()=>openWork(+btn.dataset.work)));
-works.forEach((w,i)=>{
-  const b=document.createElement('button'); b.className='card'; b.type='button';
-  b.innerHTML=`<div class="thumb"><img src="${w.src}" alt="${w.alt}"></div><div class="meta"><strong>${w.id}</strong><span>View artwork →</span></div>`;
-  b.addEventListener('click',()=>openWork(i)); grid.appendChild(b);
-});
-closeBtn.addEventListener('click',closeModal); modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
-
-// Gallery submenu and current section state.
-const galleryMenu=document.querySelector('.site-navigation .nav-gallery');
-const homeTab=document.querySelector('.site-navigation .nav-home');
-function syncHomeNav(){const gallerySelected=['#works'].includes(location.hash);galleryMenu.classList.toggle('is-active',gallerySelected);homeTab.classList.toggle('is-active',!gallerySelected);if(location.hash==='#works'){const w=document.getElementById('works');if(w)w.hidden=false;}}
-window.addEventListener('hashchange',syncHomeNav);syncHomeNav();
+const collection=document.getElementById('worksGrid'), worksSection=document.getElementById('works'),galleryMenu=document.querySelector('.menu>details'),homeTab=document.querySelector('.menu>a');
+for(let i=5;i<works.length;i++){const w=works[i];const card=document.createElement('button');card.type='button';card.className='card';card.dataset.work=i;card.setAttribute('aria-label',w.title+' を拡大');
+const thumb=document.createElement('div');thumb.className='thumb';const img=document.createElement('img');img.src=w.src;img.alt=w.alt||w.title;img.loading='lazy';thumb.append(img);card.append(thumb);
+const cap=document.createElement('span');cap.className='meta';cap.textContent=w.title;card.append(cap);card.addEventListener('click',()=>openWork(card));collection.append(card);}
+function syncNav(){const show=location.hash==='#works';worksSection.hidden=!show;galleryMenu.classList.toggle('is-active',show);if(show){homeTab.removeAttribute('aria-current');requestAnimationFrame(()=>worksSection.scrollIntoView({block:'start'}))}else homeTab.setAttribute('aria-current','page');galleryMenu.open=false;}
+window.addEventListener('hashchange',syncNav);syncNav();
 document.addEventListener('click',e=>{if(galleryMenu.open&&!galleryMenu.contains(e.target))galleryMenu.open=false;});
-
-// Keep clickable artwork regions aligned with the original gallery image on phones.
-function alignMobileHotspots(){
- const stage=document.querySelector('.gallery-stage'),img=stage?.querySelector(':scope > img');
- if(!stage||!img)return;
- const hotspots=stage.querySelectorAll('.hotspot');
- if(window.innerWidth>800){hotspots.forEach(el=>{el.style.removeProperty('top');el.style.removeProperty('height');el.style.removeProperty('left');el.style.removeProperty('width')});return;}
- const stageRect=stage.getBoundingClientRect(),r=img.getBoundingClientRect();
- const regions=[[.171,.155,.152,.435],[.352,.321,.142,.274],[.511,.273,.243,.357],[.758,.423,.091,.222],[.863,.422,.085,.240]];
- hotspots.forEach((el,i)=>{const [x,y,w,h]=regions[i];el.style.left=(r.left-stageRect.left+x*r.width)+'px';el.style.top=(r.top-stageRect.top+y*r.height)+'px';el.style.width=(w*r.width)+'px';el.style.height=(h*r.height)+'px';});
-}
-window.addEventListener('resize',alignMobileHotspots);
-window.addEventListener('load',alignMobileHotspots);
-alignMobileHotspots();
-</script>
-</body>
-</html>
+</script></body></html>
