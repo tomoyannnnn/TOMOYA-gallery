@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="ja">
 <head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JKQGFMCJRL"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-JKQGFMCJRL');
+</script>
+
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>岳流のスケッチ | TAKERU＆TOMOYA GALLERY</title>
 <style>
@@ -52,7 +61,7 @@ for(let wall=0;wall<4;wall++){
   const w=images[wall*4+k],btn=document.createElement('button');btn.type='button';btn.className='art';btn.setAttribute('aria-label',`作品 ${w.n} 無題を拡大`);
   const frame=document.createElement('span');frame.className='frame';const img=document.createElement('img');img.src=w.src;img.alt=`岳流のスケッチ 作品 ${w.n}`;img.loading=wall===0?'eager':'lazy';img.draggable=false;img.onerror=()=>{failed++;document.getElementById('fallback').style.display='block'};
   frame.append(img);const name=document.createElement('span');name.className='art-title';name.textContent='無題';const no=document.createElement('span');no.className='art-number';no.textContent=`作品 ${String(w.n).padStart(2,'0')}`;btn.append(frame,name,no);
-  btn.addEventListener('click',()=>{lastFocused=btn;detailImage.src=w.src;detailImage.alt=img.alt;detailCaption.textContent=`　作品 ${String(w.n).padStart(2,'0')}`;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('close').focus()});gallery.append(btn);
+  btn.addEventListener('click',()=>{gtag('event','artwork_view',{artwork_title:'作品 '+String(w.n).padStart(2,'0'),gallery_name:'takeru_sketch'});lastFocused=btn;detailImage.src=w.src;detailImage.alt=img.alt;detailCaption.textContent=`　作品 ${String(w.n).padStart(2,'0')}`;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('close').focus()});gallery.append(btn);
  }
  section.append(title,gallery);room.append(section);
 }
