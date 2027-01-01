@@ -1,5 +1,14 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TAKERU &amp; TOMOYA GALLERY</title>
+<html lang="ja"><head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JKQGFMCJRL"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-JKQGFMCJRL');
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TAKERU &amp; TOMOYA GALLERY</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;background:#10100f;color:#e5dbca}body{font-family:Arial,sans-serif}header{height:112px;background:#10100f;border-bottom:1px solid #3b352e;text-align:center;position:relative;z-index:2}a{color:inherit;text-decoration:none}.brand{display:block;height:62px;padding:14px 16px 0;font:400 34px/42px Georgia,"Times New Roman",serif;letter-spacing:3px}.menu{display:flex;align-items:center;justify-content:center;gap:0;height:50px;margin:auto;max-width:748px}.menu>a,.menu>details{position:relative;display:flex;justify-content:center;align-items:center;flex:1;height:50px;white-space:nowrap;font:500 15px/1 Arial,sans-serif;letter-spacing:2.1px;color:#d5d0c8}.menu>a[aria-current="page"]{color:#eddfc3}.menu>a[aria-current="page"]:after{content:"";position:absolute;bottom:10px;width:60px;height:2px;background:#c5a77b}.menu a:hover,.menu summary:hover{color:#fff}.menu summary{cursor:pointer;list-style:none;padding:17px 0}.menu summary::-webkit-details-marker{display:none}.dropdown{position:absolute;top:49px;left:50%;transform:translateX(-50%);min-width:220px;text-align:left;padding:8px;background:#181612;border:1px solid #554b3c;box-shadow:0 12px 24px #0008}.dropdown a{display:block;padding:12px;font:13px/1.5 sans-serif;letter-spacing:.04em}.dropdown a:hover{background:#302a22}.stage{width:100%;max-width:1920px;margin:auto}.stage img{display:block;width:100%;height:auto}
 @media(max-width:650px){header{height:auto}.brand{height:auto;font-size:clamp(16px,4.8vw,27px);letter-spacing:1.1px;line-height:1.4;padding:13px 10px 8px}.menu{height:42px;max-width:100%;padding:0 4px}.menu>a,.menu>details{height:42px;font-size:clamp(7px,1.85vw,11px);letter-spacing:.03em}.menu>a[aria-current="page"]:after{width:60%;bottom:5px}.menu summary{padding:12px 0}.dropdown{top:42px;left:0;transform:none}}
@@ -50,7 +59,7 @@ dialog::backdrop{background:rgba(0,0,0,.88)}.zoom-view{position:relative;display
 <script>
 const works=[{"title":"全部、俺","author":"西村 岳流","src":"zenbu-ore.jpg"},{"title":"Chu!","author":"西村 岳流","src":"chu.jpg"},{"title":"君が世界を創る　だから大丈夫！","author":"西村 朋也","src":"kimi-ga-sekai-wo-tsukuru.jpg"},{"title":"梅雨の日向雨","author":"西村 岳流","src":"tsuyu-no-hinata-ame.webp"},{"title":"線からいのちへ","author":"西村 朋也","src":"sen-kara-inochi-e.webp"}];
 const dialog=document.getElementById('artZoom'),zoomImage=document.getElementById('zoomImage'),zoomTitle=document.getElementById('zoomTitle'),zoomAuthor=document.getElementById('zoomAuthor');let trigger=null;
-function openWork(button){const work=works[Number(button.dataset.work)];if(!work)return;trigger=button;zoomImage.src=work.src;zoomImage.alt=work.title;zoomTitle.textContent=work.title;zoomAuthor.textContent=work.author;dialog.showModal();document.body.style.overflow='hidden';document.getElementById('closeZoom').focus();}
+function openWork(button){const work=works[Number(button.dataset.work)];if(!work)return;gtag('event','artwork_view',{artwork_title:work.title,gallery_name:'home'});trigger=button;zoomImage.src=work.src;zoomImage.alt=work.title;zoomTitle.textContent=work.title;zoomAuthor.textContent=work.author;dialog.showModal();document.body.style.overflow='hidden';document.getElementById('closeZoom').focus();}
 document.querySelectorAll('.art-button').forEach(button=>button.addEventListener('click',()=>openWork(button)));
 document.getElementById('closeZoom').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
